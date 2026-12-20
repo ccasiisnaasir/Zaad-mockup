@@ -173,17 +173,22 @@
   }
 
   function pressCall() {
-    if (inSession) return;
-    if (buffer === "*888#") {
-      inSession = true;
-      flow = null; step = 0; data = {};
-      buffer = ""; setInput("");
-      setText(mainMenuText());
-    } else {
-      setText("Invalid code. Dial *888# to start using ZAAD services.");
-      buffer = ""; setInput("");
-    }
+  if (inSession) return;
+  if (buffer === "*888#") {
+    inSession = true;
+    flow = null; step = 0; data = {};
+    buffer = ""; setInput("");
+    setText(mainMenuText());
+  } else if (buffer === "*999#") {
+    balance = 100; pin = "1234"; history = []; attempts = 0;
+    save(); refreshBalance();
+    buffer = ""; setInput("");
+    setText("Demo reset. Balance is now $100.00.\n\nDial *888# to start using ZAAD services.");
+  } else {
+    setText("Invalid code. Dial *888# to start using ZAAD services.");
+    buffer = ""; setInput("");
   }
+}
 
   function pressCancel() {
     inSession = false; flow = null; step = 0; data = {}; buffer = "";
