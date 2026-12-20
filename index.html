@@ -7,110 +7,133 @@
 <style>
   * {box-sizing:border-box}
   body {
-    margin:0;background:#070707;color:#eee;
-    font-family:Arial,sans-serif;
+    margin:0;
+    background:radial-gradient(circle at 50% 0%, #1a2420 0%, #050705 70%);
+    color:#eee;
+    font-family:'Segoe UI',Arial,sans-serif;
     min-height:100vh;display:flex;
-    align-items:center;justify-content:center;padding:30px 10px;
+    align-items:center;justify-content:center;padding:40px 10px;
   }
 
-  /* ===== Outer phone device frame ===== */
+  /* ===== Outer phone device frame (bigger, premium) ===== */
   .device {
     position:relative;
-    width:320px;height:660px;
-    background:#0b0b0b;
-    border-radius:46px;
-    padding:14px;
-    box-shadow:0 0 0 2px #2a2a2a, 0 20px 50px rgba(0,0,0,0.6);
+    width:380px;height:780px;
+    background:linear-gradient(145deg,#2a2d2b,#0c0e0d);
+    border-radius:58px;
+    padding:16px;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.06) inset,
+      0 0 0 3px #060706,
+      0 40px 80px rgba(0,0,0,0.7),
+      0 10px 25px rgba(0,0,0,0.5);
   }
   .device::before { /* side button left */
-    content:"";position:absolute;left:-3px;top:130px;
-    width:3px;height:55px;background:#1c1c1c;border-radius:2px;
+    content:"";position:absolute;left:-3px;top:150px;
+    width:3px;height:70px;background:#1c1c1c;border-radius:2px;
   }
   .device::after { /* side button right (power) */
-    content:"";position:absolute;right:-3px;top:160px;
-    width:3px;height:80px;background:#1c1c1c;border-radius:2px;
+    content:"";position:absolute;right:-3px;top:190px;
+    width:3px;height:95px;background:#1c1c1c;border-radius:2px;
   }
 
   /* ===== Inner screen ===== */
   .screen {
     position:relative;
     width:100%;height:100%;
-    background:#101512;
-    border-radius:34px;
+    background:linear-gradient(180deg,#0e1512 0%,#0a0f0d 100%);
+    border-radius:42px;
     overflow:hidden;
     display:flex;flex-direction:column;
+    border:1px solid rgba(255,255,255,0.04);
   }
-  .notch {
-    position:absolute;top:0;left:50%;transform:translateX(-50%);
-    width:150px;height:26px;background:#0b0b0b;
-    border-bottom-left-radius:16px;border-bottom-right-radius:16px;
-    z-index:5;
+  .island {
+    position:absolute;top:14px;left:50%;transform:translateX(-50%);
+    width:110px;height:30px;background:#000;
+    border-radius:20px;z-index:5;
+    box-shadow:0 0 0 1px rgba(255,255,255,0.05);
   }
   .statusbar {
     display:flex;justify-content:space-between;align-items:center;
-    padding:10px 22px 0;font-size:13px;color:#ccc;
+    padding:16px 26px 0;font-size:13px;color:#ccc;font-weight:600;
   }
   .content {
-    flex:1;overflow-y:auto;padding:4px 14px 16px;
+    flex:1;overflow-y:auto;padding:10px 20px 20px;
   }
 
   /* ===== App content ===== */
-  .head {text-align:center;padding:12px 10px 8px}
-  .head h1 {margin:0;font-size:24px;letter-spacing:5px;color:#5fe8a8}
-  .head p {margin:4px 0 0;font-size:11px;color:#999}
+  .head {text-align:center;padding:18px 10px 10px}
+  .head h1 {
+    margin:0;font-size:30px;letter-spacing:7px;font-weight:800;
+    background:linear-gradient(90deg,#5fe8a8,#36b57f);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .head p {margin:6px 0 0;font-size:12px;color:#8fa39a;letter-spacing:1px}
 
   .balance-card {
-    margin:8px 0;background:#1a1a1a;border:1px solid #333;
-    border-radius:14px;padding:14px;text-align:center;
+    margin:14px 0;
+    background:linear-gradient(135deg,#17251f,#101a16);
+    border:1px solid rgba(95,232,168,0.18);
+    border-radius:20px;padding:20px;text-align:center;
+    box-shadow:0 8px 24px rgba(0,0,0,0.35);
   }
-  .balance-card h3 {margin:0 0 8px;font-size:13px;color:#ccc;font-weight:normal}
-  .balance-card .label {font-size:11px;color:#999}
-  .balance-card .amount {font-size:26px;color:#e9a322;font-weight:bold;margin:4px 0}
-  .balance-card .sub {font-size:10px;color:#777}
+  .balance-card h3 {margin:0 0 10px;font-size:13px;color:#b7c9c1;font-weight:500;letter-spacing:0.5px}
+  .balance-card .label {font-size:11px;color:#7f9a8f}
+  .balance-card .amount {
+    font-size:34px;font-weight:800;margin:6px 0;
+    background:linear-gradient(90deg,#f4b942,#e9a322);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .balance-card .sub {font-size:10px;color:#6c8277;letter-spacing:0.5px}
 
   .ussd-box {
-    margin:8px 0;background:#1a1a1a;border:1px solid #333;
-    border-radius:14px;padding:12px;
+    margin:14px 0;
+    background:linear-gradient(135deg,#15201b,#0e1512);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:20px;padding:16px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.3);
   }
-  .ussd-box .title {font-weight:bold;color:#5fe8a8;font-size:13px;margin-bottom:6px}
-  .ussd-text {font-size:12px;line-height:1.6;white-space:pre-line;min-height:55px}
+  .ussd-box .title {font-weight:700;color:#5fe8a8;font-size:14px;margin-bottom:8px;letter-spacing:0.5px}
+  .ussd-text {font-size:13px;line-height:1.7;white-space:pre-line;min-height:58px;color:#dce8e2}
   .ussd-input {
-    margin-top:8px;background:#0d0d0d;border:1px solid #444;
-    border-radius:8px;padding:9px;font-size:15px;letter-spacing:2px;
-    min-height:18px;color:#fff;
+    margin-top:10px;background:#07100c;border:1px solid rgba(95,232,168,0.25);
+    border-radius:12px;padding:12px;font-size:17px;letter-spacing:3px;
+    min-height:20px;color:#5fe8a8;font-weight:600;text-align:center;
   }
-  .ussd-btns {display:flex;gap:8px;margin-top:8px}
+  .ussd-btns {display:flex;gap:10px;margin-top:12px}
   .ussd-btns button {
-    flex:1;padding:9px;border:none;border-radius:8px;
-    font-weight:bold;font-size:13px;cursor:pointer;
+    flex:1;padding:12px;border:none;border-radius:12px;
+    font-weight:700;font-size:14px;cursor:pointer;letter-spacing:0.5px;
   }
-  .btn-reply {background:#036b2c;color:#fff}
-  .btn-cancel {background:#5a1f1f;color:#fff}
+  .btn-reply {background:linear-gradient(135deg,#0d8a4d,#036b2c);color:#fff}
+  .btn-cancel {background:linear-gradient(135deg,#7a2a2a,#5a1f1f);color:#fff}
 
-  .foot {text-align:center;color:#888;font-size:10px;margin:8px 0 2px;line-height:1.5}
+  .foot {text-align:center;color:#6c8277;font-size:10px;margin:12px 0 4px;line-height:1.6;letter-spacing:0.3px}
 
   .keys {
-    display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px;
   }
   .keys button {
-    background:#2b2b2b;border:1px solid #444;color:#eee;
-    border-radius:10px;padding:11px 0;font-size:16px;cursor:pointer;
+    background:linear-gradient(145deg,#232823,#171c17);
+    border:1px solid rgba(255,255,255,0.06);color:#eee;
+    border-radius:16px;padding:16px 0;font-size:18px;cursor:pointer;
+    font-weight:600;box-shadow:0 4px 10px rgba(0,0,0,0.3);
   }
-  .keys button:active {background:#3a3a3a}
-  .bottom-row {display:flex;gap:6px;margin-top:6px}
+  .keys button:active {background:#2d352d;transform:scale(0.97)}
+  .bottom-row {display:flex;gap:9px;margin-top:9px}
   .bottom-row button {
-    flex:1;padding:10px 0;border:none;border-radius:10px;
-    font-weight:bold;font-size:13px;cursor:pointer;
+    flex:1;padding:14px 0;border:none;border-radius:16px;
+    font-weight:700;font-size:14px;cursor:pointer;letter-spacing:0.5px;
   }
-  .btn-call {background:#036b2c;color:#fff}
-  .btn-ok {background:#2b2b2b;color:#eee;border:1px solid #444}
+  .btn-call {background:linear-gradient(135deg,#0d8a4d,#036b2c);color:#fff;box-shadow:0 6px 16px rgba(3,107,44,0.4)}
+  .btn-ok {background:linear-gradient(145deg,#232823,#171c17);color:#eee;border:1px solid rgba(255,255,255,0.08)}
 </style>
 </head>
 <body>
 
 <div class="device">
   <div class="screen">
-    <div class="notch"></div>
+    <div class="island"></div>
     <div class="statusbar">
       <span>9:41</span>
       <span>● ● ● Wi-Fi ▰</span>
@@ -120,14 +143,14 @@
 
       <div class="head">
         <h1>ZAAD</h1>
-        <p>Mobile Money Service</p>
+        <p>MOBILE MONEY SERVICE</p>
       </div>
 
       <div class="balance-card">
         <h3>Welcome to ZAAD</h3>
-        <div class="label">Available Balance</div>
+        <div class="label">AVAILABLE BALANCE</div>
         <div class="amount" id="balanceText">$0.00</div>
-        <div class="sub">ZAAD Demo Wallet</div>
+        <div class="sub">ZAAD DEMO WALLET</div>
       </div>
 
       <div class="ussd-box">
@@ -140,7 +163,7 @@
         </div>
       </div>
 
-      <p class="foot">Simple • Secure • Convenient<br>Educational Demo Project</p>
+      <p class="foot">SIMPLE &nbsp;•&nbsp; SECURE &nbsp;•&nbsp; CONVENIENT<br>Educational Demo Project</p>
 
       <div class="keys">
         <button onclick="press('1')">1</button>
