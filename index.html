@@ -10,64 +10,97 @@
     margin:0;background:#070707;color:#eee;
     font-family:Arial,sans-serif;
     min-height:100vh;display:flex;
-    align-items:center;justify-content:center;padding:20px 10px;
+    align-items:center;justify-content:center;padding:30px 10px;
   }
-  .phone {
-    width:100%;max-width:360px;
-    background:#101512;border-radius:28px;
-    padding:0;overflow:hidden;border:1px solid #222;
+
+  /* ===== Outer phone device frame ===== */
+  .device {
+    position:relative;
+    width:320px;height:660px;
+    background:#0b0b0b;
+    border-radius:46px;
+    padding:14px;
+    box-shadow:0 0 0 2px #2a2a2a, 0 20px 50px rgba(0,0,0,0.6);
+  }
+  .device::before { /* side button left */
+    content:"";position:absolute;left:-3px;top:130px;
+    width:3px;height:55px;background:#1c1c1c;border-radius:2px;
+  }
+  .device::after { /* side button right (power) */
+    content:"";position:absolute;right:-3px;top:160px;
+    width:3px;height:80px;background:#1c1c1c;border-radius:2px;
+  }
+
+  /* ===== Inner screen ===== */
+  .screen {
+    position:relative;
+    width:100%;height:100%;
+    background:#101512;
+    border-radius:34px;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+  }
+  .notch {
+    position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:150px;height:26px;background:#0b0b0b;
+    border-bottom-left-radius:16px;border-bottom-right-radius:16px;
+    z-index:5;
   }
   .statusbar {
-    display:flex;justify-content:space-between;
-    padding:8px 16px;font-size:13px;color:#ccc;background:#0b0b0b;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:10px 22px 0;font-size:13px;color:#ccc;
   }
-  .head {text-align:center;padding:16px 16px 10px}
-  .head h1 {margin:0;font-size:26px;letter-spacing:5px;color:#5fe8a8}
-  .head p {margin:4px 0 0;font-size:12px;color:#999}
+  .content {
+    flex:1;overflow-y:auto;padding:4px 14px 16px;
+  }
+
+  /* ===== App content ===== */
+  .head {text-align:center;padding:12px 10px 8px}
+  .head h1 {margin:0;font-size:24px;letter-spacing:5px;color:#5fe8a8}
+  .head p {margin:4px 0 0;font-size:11px;color:#999}
 
   .balance-card {
-    margin:10px 14px;background:#1a1a1a;border:1px solid #333;
-    border-radius:14px;padding:16px;text-align:center;
+    margin:8px 0;background:#1a1a1a;border:1px solid #333;
+    border-radius:14px;padding:14px;text-align:center;
   }
-  .balance-card h3 {margin:0 0 10px;font-size:14px;color:#ccc;font-weight:normal}
-  .balance-card .label {font-size:12px;color:#999}
-  .balance-card .amount {font-size:30px;color:#e9a322;font-weight:bold;margin:4px 0}
-  .balance-card .sub {font-size:11px;color:#777}
+  .balance-card h3 {margin:0 0 8px;font-size:13px;color:#ccc;font-weight:normal}
+  .balance-card .label {font-size:11px;color:#999}
+  .balance-card .amount {font-size:26px;color:#e9a322;font-weight:bold;margin:4px 0}
+  .balance-card .sub {font-size:10px;color:#777}
 
   .ussd-box {
-    margin:10px 14px;background:#1a1a1a;border:1px solid #333;
-    border-radius:14px;padding:14px;
+    margin:8px 0;background:#1a1a1a;border:1px solid #333;
+    border-radius:14px;padding:12px;
   }
-  .ussd-box .title {font-weight:bold;color:#5fe8a8;font-size:14px;margin-bottom:8px}
-  .ussd-text {font-size:13px;line-height:1.6;white-space:pre-line;min-height:60px}
+  .ussd-box .title {font-weight:bold;color:#5fe8a8;font-size:13px;margin-bottom:6px}
+  .ussd-text {font-size:12px;line-height:1.6;white-space:pre-line;min-height:55px}
   .ussd-input {
-    margin-top:10px;background:#0d0d0d;border:1px solid #444;
-    border-radius:8px;padding:10px;font-size:16px;letter-spacing:2px;
-    min-height:20px;color:#fff;
+    margin-top:8px;background:#0d0d0d;border:1px solid #444;
+    border-radius:8px;padding:9px;font-size:15px;letter-spacing:2px;
+    min-height:18px;color:#fff;
   }
-  .ussd-btns {display:flex;gap:10px;margin-top:10px}
+  .ussd-btns {display:flex;gap:8px;margin-top:8px}
   .ussd-btns button {
-    flex:1;padding:10px;border:none;border-radius:8px;
-    font-weight:bold;font-size:14px;cursor:pointer;
+    flex:1;padding:9px;border:none;border-radius:8px;
+    font-weight:bold;font-size:13px;cursor:pointer;
   }
   .btn-reply {background:#036b2c;color:#fff}
   .btn-cancel {background:#5a1f1f;color:#fff}
 
-  .foot {text-align:center;color:#888;font-size:11px;margin:10px 14px 4px;line-height:1.5}
+  .foot {text-align:center;color:#888;font-size:10px;margin:8px 0 2px;line-height:1.5}
 
-  .keypad {padding:10px 14px 18px}
   .keys {
-    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px;
   }
   .keys button {
     background:#2b2b2b;border:1px solid #444;color:#eee;
-    border-radius:10px;padding:14px 0;font-size:18px;cursor:pointer;
+    border-radius:10px;padding:11px 0;font-size:16px;cursor:pointer;
   }
   .keys button:active {background:#3a3a3a}
-  .bottom-row {display:flex;gap:8px;margin-top:8px}
+  .bottom-row {display:flex;gap:6px;margin-top:6px}
   .bottom-row button {
-    flex:1;padding:12px 0;border:none;border-radius:10px;
-    font-weight:bold;font-size:14px;cursor:pointer;
+    flex:1;padding:10px 0;border:none;border-radius:10px;
+    font-weight:bold;font-size:13px;cursor:pointer;
   }
   .btn-call {background:#036b2c;color:#fff}
   .btn-ok {background:#2b2b2b;color:#eee;border:1px solid #444}
@@ -75,55 +108,60 @@
 </head>
 <body>
 
-<div class="phone">
-  <div class="statusbar">
-    <span>9:41</span>
-    <span>● ● ● Wi-Fi ▰</span>
-  </div>
-
-  <div class="head">
-    <h1>ZAAD</h1>
-    <p>Mobile Money Service</p>
-  </div>
-
-  <div class="balance-card">
-    <h3>Welcome to ZAAD</h3>
-    <div class="label">Available Balance</div>
-    <div class="amount" id="balanceText">$0.00</div>
-    <div class="sub">ZAAD Demo Wallet</div>
-  </div>
-
-  <div class="ussd-box">
-    <div class="title">ZAAD USSD</div>
-    <div class="ussd-text" id="ussdText">Dial *888# to start using ZAAD services.</div>
-    <div class="ussd-input" id="ussdInput"></div>
-    <div class="ussd-btns">
-      <button class="btn-reply" onclick="pressReply()">Reply</button>
-      <button class="btn-cancel" onclick="pressCancel()">Cancel</button>
+<div class="device">
+  <div class="screen">
+    <div class="notch"></div>
+    <div class="statusbar">
+      <span>9:41</span>
+      <span>● ● ● Wi-Fi ▰</span>
     </div>
-  </div>
 
-  <p class="foot">Simple • Secure • Convenient<br>Educational Demo Project</p>
+    <div class="content">
 
-  <div class="keypad">
-    <div class="keys">
-      <button onclick="press('1')">1</button>
-      <button onclick="press('2')">2</button>
-      <button onclick="press('3')">3</button>
-      <button onclick="press('4')">4</button>
-      <button onclick="press('5')">5</button>
-      <button onclick="press('6')">6</button>
-      <button onclick="press('7')">7</button>
-      <button onclick="press('8')">8</button>
-      <button onclick="press('9')">9</button>
-      <button onclick="press('*')">*</button>
-      <button onclick="press('0')">0</button>
-      <button onclick="press('#')">#</button>
-    </div>
-    <div class="bottom-row">
-      <button onclick="press('back')">⌫</button>
-      <button class="btn-call" onclick="pressCall()">Call</button>
-      <button class="btn-ok" onclick="pressReply()">OK</button>
+      <div class="head">
+        <h1>ZAAD</h1>
+        <p>Mobile Money Service</p>
+      </div>
+
+      <div class="balance-card">
+        <h3>Welcome to ZAAD</h3>
+        <div class="label">Available Balance</div>
+        <div class="amount" id="balanceText">$0.00</div>
+        <div class="sub">ZAAD Demo Wallet</div>
+      </div>
+
+      <div class="ussd-box">
+        <div class="title">ZAAD USSD</div>
+        <div class="ussd-text" id="ussdText">Dial *888# to start using ZAAD services.</div>
+        <div class="ussd-input" id="ussdInput"></div>
+        <div class="ussd-btns">
+          <button class="btn-reply" onclick="pressReply()">Reply</button>
+          <button class="btn-cancel" onclick="pressCancel()">Cancel</button>
+        </div>
+      </div>
+
+      <p class="foot">Simple • Secure • Convenient<br>Educational Demo Project</p>
+
+      <div class="keys">
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button onclick="press('*')">*</button>
+        <button onclick="press('0')">0</button>
+        <button onclick="press('#')">#</button>
+      </div>
+      <div class="bottom-row">
+        <button onclick="press('back')">⌫</button>
+        <button class="btn-call" onclick="pressCall()">Call</button>
+        <button class="btn-ok" onclick="pressReply()">OK</button>
+      </div>
+
     </div>
   </div>
 </div>
@@ -137,12 +175,11 @@
   let history = JSON.parse(localStorage.getItem("history")) || [];
   let attempts = 0;
 
-  // session state
   let inSession = false;
-  let flow = null;     // null = main menu, "send", "airtime", "pin"
+  let flow = null;
   let step = 0;
   let data = {};
-  let buffer = "";      // what the person is currently typing
+  let buffer = "";
 
   const ussdTextEl = document.getElementById("ussdText");
   const ussdInputEl = document.getElementById("ussdInput");
@@ -159,21 +196,18 @@
   function setText(t) { ussdTextEl.textContent = t; }
   function setInput(t) { ussdInputEl.textContent = t; }
 
-  // ---------- Keypad ----------
   function press(k) {
     if (k === "back") { buffer = buffer.slice(0, -1); setInput(buffer); return; }
     buffer += k;
     setInput(buffer);
   }
 
-  // ---------- Call button: only used to dial *888# ----------
   function pressCall() {
     if (inSession) return;
     if (buffer === "*888#") {
       inSession = true;
       flow = null; step = 0; data = {};
-      buffer = "";
-      setInput("");
+      buffer = ""; setInput("");
       setText(mainMenuText());
     } else {
       setText("Invalid code. Dial *888# to start using ZAAD services.");
@@ -181,7 +215,6 @@
     }
   }
 
-  // ---------- Cancel: end session ----------
   function pressCancel() {
     inSession = false; flow = null; step = 0; data = {}; buffer = "";
     setInput("");
@@ -195,7 +228,6 @@
     return "Other options\n1. Buy Airtime\n2. Mini Statement\n3. Change PIN\n0. Back";
   }
 
-  // ---------- Reply: submit current buffer as the answer ----------
   function pressReply() {
     if (!inSession) return;
     const reply = buffer.trim();
@@ -204,7 +236,6 @@
   }
 
   function handleReply(reply) {
-    // ----- Main menu -----
     if (flow === null) {
       if (reply === "1") {
         setText("Your balance is $" + balance.toFixed(2) + "\n\n0. Back to main menu");
@@ -221,14 +252,12 @@
       return;
     }
 
-    // ----- Back to main from any "end" screen -----
-    if (reply === "0" && (flow === "endBalance" || flow === "otherMenu" || flow.startsWith("end"))) {
+    if (reply === "0" && (flow === "endBalance" || flow === "otherMenu" || flow === "endHistory")) {
       flow = null; step = 0; data = {};
       setText(mainMenuText());
       return;
     }
 
-    // ----- Other options submenu -----
     if (flow === "otherMenu") {
       if (reply === "1") { flow = "airtime"; step = 0; data = {}; setText("Buy Airtime\nEnter phone number:"); }
       else if (reply === "2") {
@@ -242,7 +271,6 @@
       return;
     }
 
-    // ----- Send Money flow -----
     if (flow === "send") {
       if (step === 0) {
         if (reply === "") { setText("Enter a valid phone number."); return; }
@@ -271,7 +299,6 @@
       return;
     }
 
-    // ----- Airtime flow -----
     if (flow === "airtime") {
       if (step === 0) {
         if (reply === "") { setText("Enter a valid phone number."); return; }
@@ -300,7 +327,6 @@
       return;
     }
 
-    // ----- Change PIN flow -----
     if (flow === "pin") {
       if (step === 0) {
         if (attempts >= 3) { setText("Locked. Please dial *888# again."); inSession = false; return; }
