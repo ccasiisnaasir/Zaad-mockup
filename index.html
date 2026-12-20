@@ -3,167 +3,218 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZAAD Telephone Mockup</title>
+<title>ZAAD Smartphone Mockup</title>
 <style>
   * {box-sizing:border-box}
   body {
     margin:0;
-    background:radial-gradient(circle at 50% 10%, #2a2420 0%, #0a0806 70%);
-    color:#222;
+    background:radial-gradient(circle at 50% 0%, #1a2420 0%, #050705 70%);
+    color:#eee;
     font-family:'Segoe UI',Arial,sans-serif;
     min-height:100vh;display:flex;
     align-items:center;justify-content:center;padding:30px 10px;
   }
 
-  /* ===== Telephone body ===== */
-  .telephone {
+  /* ===== Budget-phone outer frame (thick bezel, chin) ===== */
+  .device {
     position:relative;
-    width:280px;
-    background:linear-gradient(160deg,#e8dcc8,#cbb892);
-    border-radius:26px 26px 40px 40px;
-    padding:18px 16px 24px;
-    box-shadow:0 25px 50px rgba(0,0,0,0.5), inset 0 2px 4px rgba(255,255,255,0.3);
-    border:1px solid #a8926a;
+    width:300px;
+    background:linear-gradient(160deg,#2b2e2c,#101211);
+    border-radius:34px;
+    padding:10px 10px 0;
+    box-shadow:0 30px 60px rgba(0,0,0,0.6), 0 0 0 2px #0a0b0a;
+  }
+  .device::before { /* side volume */
+    content:"";position:absolute;left:-3px;top:120px;
+    width:3px;height:60px;background:#1c1c1c;border-radius:2px;
+  }
+  .device::after { /* power button */
+    content:"";position:absolute;right:-3px;top:150px;
+    width:3px;height:70px;background:#1c1c1c;border-radius:2px;
   }
 
-  /* ===== Handset resting on cradle ===== */
-  .cradle {
-    position:relative;height:70px;margin-bottom:14px;
-    display:flex;align-items:center;justify-content:center;
+  /* ===== Front camera + earpiece ===== */
+  .top-bar {
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    padding:8px 0 6px;
   }
-  .handset {
-    position:relative;width:220px;height:46px;
+  .camera-dot {
+    width:8px;height:8px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#555,#111);
+    box-shadow:0 0 0 2px #1c1e1c;
   }
-  .earpiece, .mouthpiece {
-    position:absolute;top:0;width:60px;height:46px;
-    background:linear-gradient(145deg,#3a3a3a,#1c1c1c);
-    border-radius:50%;
-    box-shadow:0 4px 8px rgba(0,0,0,0.4);
-  }
-  .earpiece {left:0}
-  .mouthpiece {right:0}
-  .handle {
-    position:absolute;top:14px;left:50px;width:120px;height:18px;
-    background:linear-gradient(145deg,#2e2e2e,#161616);
-    border-radius:10px;
-  }
-  .cradle-slots {
-    position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);
-    display:flex;gap:40px;
-  }
-  .cradle-slots span {
-    width:14px;height:14px;background:#4a3f2e;border-radius:50%;
-    box-shadow:inset 0 2px 3px rgba(0,0,0,0.5);
+  .earpiece-slot {
+    width:44px;height:5px;border-radius:4px;background:#050605;
   }
 
-  /* ===== LCD screen ===== */
-  .lcd {
-    background:#0d1a12;
-    border:3px solid #3a3326;
-    border-radius:8px;
-    padding:12px;margin:10px 0;
-    box-shadow:inset 0 2px 6px rgba(0,0,0,0.6);
+  /* ===== Screen ===== */
+  .screen {
+    background:linear-gradient(180deg,#0e1512 0%,#0a0f0d 100%);
+    border-radius:16px;
+    overflow:hidden;
+    min-height:560px;
+    display:flex;flex-direction:column;
+    border:1px solid rgba(255,255,255,0.04);
   }
-  .lcd .brand {
-    text-align:center;color:#5fe8a8;font-weight:800;
-    letter-spacing:4px;font-size:16px;margin-bottom:4px;
-    text-shadow:0 0 4px rgba(95,232,168,0.5);
+  .statusbar {
+    display:flex;justify-content:space-between;align-items:center;
+    padding:10px 18px 0;font-size:12px;color:#ccc;font-weight:600;
   }
-  .lcd .balance-row {
-    text-align:center;font-size:10px;color:#8fd4ad;letter-spacing:1px;margin-bottom:2px;
-  }
-  .lcd .balance-amt {
-    text-align:center;font-size:20px;color:#5fe8a8;font-weight:800;
-    text-shadow:0 0 4px rgba(95,232,168,0.5);margin-bottom:6px;
-  }
-  .lcd .ussd-text {
-    font-size:11px;color:#9fe8c0;white-space:pre-line;line-height:1.5;
-    min-height:50px;border-top:1px dashed #2a4a37;padding-top:6px;
-  }
-  .lcd .ussd-input {
-    margin-top:6px;background:#06110b;border:1px solid #2a4a37;
-    border-radius:4px;padding:6px;font-size:14px;letter-spacing:3px;
-    color:#5fe8a8;text-align:center;min-height:16px;font-weight:700;
+  .content {
+    flex:1;overflow-y:auto;padding:8px 16px 14px;
   }
 
-  .lcd-btns {display:flex;gap:8px;margin-top:8px}
-  .lcd-btns button {
-    flex:1;padding:8px;border:none;border-radius:6px;
-    font-weight:700;font-size:11px;cursor:pointer;letter-spacing:0.5px;
+  /* ===== Chin with home button + brand ===== */
+  .chin {
+    height:54px;display:flex;align-items:center;justify-content:center;
+    position:relative;
   }
-  .btn-reply {background:#1f6e3f;color:#eaffea}
-  .btn-cancel {background:#6e2626;color:#ffeaea}
+  .home-btn {
+    width:40px;height:40px;border-radius:50%;
+    background:linear-gradient(145deg,#3a3d3a,#1a1c1a);
+    border:2px solid #4a4d4a;
+    box-shadow:inset 0 2px 3px rgba(255,255,255,0.08), 0 2px 6px rgba(0,0,0,0.5);
+  }
+  .brand-chin {
+    position:absolute;bottom:4px;width:100%;text-align:center;
+    font-size:9px;letter-spacing:3px;color:#5a5e5a;font-weight:700;
+  }
 
-  /* ===== Keypad (round buttons, retro style) ===== */
+  /* ===== App content ===== */
+  .head {text-align:center;padding:10px 10px 6px}
+  .head h1 {
+    margin:0;font-size:26px;letter-spacing:6px;font-weight:800;
+    background:linear-gradient(90deg,#5fe8a8,#36b57f);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .head p {margin:4px 0 0;font-size:10px;color:#8fa39a;letter-spacing:1px}
+
+  .balance-card {
+    margin:10px 0;
+    background:linear-gradient(135deg,#17251f,#101a16);
+    border:1px solid rgba(95,232,168,0.18);
+    border-radius:16px;padding:16px;text-align:center;
+    box-shadow:0 6px 18px rgba(0,0,0,0.35);
+  }
+  .balance-card h3 {margin:0 0 8px;font-size:12px;color:#b7c9c1;font-weight:500}
+  .balance-card .label {font-size:10px;color:#7f9a8f}
+  .balance-card .amount {
+    font-size:28px;font-weight:800;margin:4px 0;
+    background:linear-gradient(90deg,#f4b942,#e9a322);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .balance-card .sub {font-size:9px;color:#6c8277}
+
+  .ussd-box {
+    margin:10px 0;
+    background:linear-gradient(135deg,#15201b,#0e1512);
+    border:1px solid rgba(255,255,255,0.06);
+    border-radius:16px;padding:14px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.3);
+  }
+  .ussd-box .title {font-weight:700;color:#5fe8a8;font-size:13px;margin-bottom:6px}
+  .ussd-text {font-size:12px;line-height:1.6;white-space:pre-line;min-height:55px;color:#dce8e2}
+  .ussd-input {
+    margin-top:8px;background:#07100c;border:1px solid rgba(95,232,168,0.25);
+    border-radius:10px;padding:10px;font-size:16px;letter-spacing:3px;
+    min-height:18px;color:#5fe8a8;font-weight:600;text-align:center;
+  }
+  .ussd-btns {display:flex;gap:8px;margin-top:10px}
+  .ussd-btns button {
+    flex:1;padding:10px;border:none;border-radius:10px;
+    font-weight:700;font-size:13px;cursor:pointer;
+  }
+  .btn-reply {background:linear-gradient(135deg,#0d8a4d,#036b2c);color:#fff}
+  .btn-cancel {background:linear-gradient(135deg,#7a2a2a,#5a1f1f);color:#fff}
+
+  .foot {text-align:center;color:#6c8277;font-size:9px;margin:10px 0 2px;line-height:1.5}
+
   .keys {
-    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px;
   }
   .keys button {
-    aspect-ratio:1;border-radius:50%;
-    background:radial-gradient(circle at 35% 30%, #fdf8ee, #d8c8a4);
-    border:1px solid #a8926a;color:#2a2416;
-    font-size:16px;font-weight:700;cursor:pointer;
-    box-shadow:0 3px 6px rgba(0,0,0,0.3), inset 0 1px 1px rgba(255,255,255,0.6);
+    background:linear-gradient(145deg,#232823,#171c17);
+    border:1px solid rgba(255,255,255,0.06);color:#eee;
+    border-radius:14px;padding:13px 0;font-size:16px;cursor:pointer;
+    font-weight:600;box-shadow:0 3px 8px rgba(0,0,0,0.3);
   }
-  .keys button:active {transform:scale(0.95);box-shadow:inset 0 2px 4px rgba(0,0,0,0.3)}
-
-  .bottom-row {display:flex;gap:8px;margin-top:10px}
+  .keys button:active {background:#2d352d;transform:scale(0.96)}
+  .bottom-row {display:flex;gap:8px;margin-top:8px}
   .bottom-row button {
-    flex:1;padding:12px 0;border:none;border-radius:20px;
-    font-weight:700;font-size:13px;cursor:pointer;letter-spacing:0.5px;
+    flex:1;padding:12px 0;border:none;border-radius:14px;
+    font-weight:700;font-size:13px;cursor:pointer;
   }
-  .btn-call {background:linear-gradient(145deg,#2d9e5c,#1f6e3f);color:#fff}
-  .btn-ok {background:linear-gradient(145deg,#d8c8a4,#b8a378);color:#2a2416}
-
-  .foot {text-align:center;color:#6b5c3f;font-size:9px;margin-top:10px;line-height:1.5;letter-spacing:0.3px}
+  .btn-call {background:linear-gradient(135deg,#0d8a4d,#036b2c);color:#fff;box-shadow:0 5px 14px rgba(3,107,44,0.4)}
+  .btn-ok {background:linear-gradient(145deg,#232823,#171c17);color:#eee;border:1px solid rgba(255,255,255,0.08)}
 </style>
 </head>
 <body>
 
-<div class="telephone">
+<div class="device">
+  <div class="top-bar">
+    <div class="camera-dot"></div>
+    <div class="earpiece-slot"></div>
+  </div>
 
-  <div class="cradle">
-    <div class="handset">
-      <div class="earpiece"></div>
-      <div class="handle"></div>
-      <div class="mouthpiece"></div>
+  <div class="screen">
+    <div class="statusbar">
+      <span>9:41</span>
+      <span>● ● ● Wi-Fi ▰</span>
     </div>
-    <div class="cradle-slots"><span></span><span></span></div>
-  </div>
 
-  <div class="lcd">
-    <div class="brand">ZAAD</div>
-    <div class="balance-row">AVAILABLE BALANCE</div>
-    <div class="balance-amt" id="balanceText">$0.00</div>
-    <div class="ussd-text" id="ussdText">Dial *888# to start using ZAAD services.</div>
-    <div class="ussd-input" id="ussdInput"></div>
-    <div class="lcd-btns">
-      <button class="btn-reply" onclick="pressReply()">Reply</button>
-      <button class="btn-cancel" onclick="pressCancel()">Cancel</button>
+    <div class="content">
+
+      <div class="head">
+        <h1>ZAAD</h1>
+        <p>MOBILE MONEY SERVICE</p>
+      </div>
+
+      <div class="balance-card">
+        <h3>Welcome to ZAAD</h3>
+        <div class="label">AVAILABLE BALANCE</div>
+        <div class="amount" id="balanceText">$0.00</div>
+        <div class="sub">ZAAD DEMO WALLET</div>
+      </div>
+
+      <div class="ussd-box">
+        <div class="title">ZAAD USSD</div>
+        <div class="ussd-text" id="ussdText">Dial *888# to start using ZAAD services.</div>
+        <div class="ussd-input" id="ussdInput"></div>
+        <div class="ussd-btns">
+          <button class="btn-reply" onclick="pressReply()">Reply</button>
+          <button class="btn-cancel" onclick="pressCancel()">Cancel</button>
+        </div>
+      </div>
+
+      <p class="foot">SIMPLE • SECURE • CONVENIENT<br>Educational Demo Project</p>
+
+      <div class="keys">
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button onclick="press('*')">*</button>
+        <button onclick="press('0')">0</button>
+        <button onclick="press('#')">#</button>
+      </div>
+      <div class="bottom-row">
+        <button onclick="press('back')">⌫</button>
+        <button class="btn-call" onclick="pressCall()">Call</button>
+        <button class="btn-ok" onclick="pressReply()">OK</button>
+      </div>
+
     </div>
   </div>
 
-  <div class="keys">
-    <button onclick="press('1')">1</button>
-    <button onclick="press('2')">2</button>
-    <button onclick="press('3')">3</button>
-    <button onclick="press('4')">4</button>
-    <button onclick="press('5')">5</button>
-    <button onclick="press('6')">6</button>
-    <button onclick="press('7')">7</button>
-    <button onclick="press('8')">8</button>
-    <button onclick="press('9')">9</button>
-    <button onclick="press('*')">*</button>
-    <button onclick="press('0')">0</button>
-    <button onclick="press('#')">#</button>
+  <div class="chin">
+    <div class="home-btn"></div>
+    <div class="brand-chin">I T E L</div>
   </div>
-  <div class="bottom-row">
-    <button class="btn-ok" onclick="press('back')">⌫</button>
-    <button class="btn-call" onclick="pressCall()">Call</button>
-    <button class="btn-ok" onclick="pressReply()">OK</button>
-  </div>
-
-  <p class="foot">SIMPLE • SECURE • CONVENIENT<br>Educational Demo Project</p>
 </div>
 
 <script>
